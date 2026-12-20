@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';
+import { freeTable, nextAvailable, slotMillis, validContact } from '../src/data/booking.ts';
+
+const slot = { date: '2026-12-25', time: '19:00', guests: 4 };
+const booking = { ...slot, id: 'A', tableNumber: 2, status: 'confirmed', customer: { name: 'Ali', phone: '123456789' } };
+assert.equal(freeTable(slot, [])?.number, 2);
+assert.equal(freeTable(slot, [booking])?.number, 3);
+assert.equal(freeTable({ ...slot, time: '20:00' }, [booking])?.number, 3);
+assert.equal(freeTable({ ...slot, time: '20:30' }, [booking])?.number, 2);
+assert.equal(freeTable(slot, [{ ...booking, status: 'cancelled' }])?.number, 2);
+assert.equal(freeTable({ ...slot, guests: 9 }, []), undefined);
+assert.equal(freeTable({ ...slot, guests: 0 }, []), undefined);
+assert.equal(freeTable({ ...slot, time: '03:00' }, []), undefined);
+assert.equal(slotMillis(slot), Date.parse('2026-12-25T14:00:00Z'));
+assert.equal(validContact({ name: 'Ali', phone: '+998 90 123 45 67' }), true);
+assert.equal(validContact({ name: '', phone: '12' }), false);
+const full = [2, 3, 4, 5].map(tableNumber => ({ ...booking, tableNumber }));
+assert.equal(freeTable(slot, full), undefined);
+assert.equal(nextAvailable(slot, full, Date.parse('2026-12-25T12:00:00Z'))?.time, '20:30');
+console.log('Booking checks passed');
