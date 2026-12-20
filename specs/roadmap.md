@@ -12,8 +12,8 @@ Each phase is built and validated on its own branch before merging.
 - [x] Show grouped menu and open dish details.
 
 ## Phase 3 - Book a table
-- [ ] Collect customer name and phone, date, time and party size.
-- [ ] Find a suitable free table and suggest another time when unavailable.
+- [x] Collect customer name and phone, date, time and party size.
+- [x] Find a suitable free table and suggest another time when unavailable.
 
 ## Phase 4 - Pre-order and confirmation
 - [ ] Add and remove dishes, change quantities and calculate the total.
