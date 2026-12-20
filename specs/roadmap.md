@@ -1,26 +1,28 @@
 # Roadmap
 
-Phases are small: each one is a slice of the app that can be built, checked
-and merged on its own.
+Each phase is built and validated on its own branch before merging.
 
-## Phase 1 — Home screen
-- [ ] Remove the example code of the Expo template (`npm run reset-project`)
-- [ ] Tab bar with Home, Menu and My Bookings
-- [ ] Home screen as in `docs/wireframes/`: restaurant name, photo, opening
-      hours, "Book a table" and "View menu" buttons
+## Phase 1 - Home screen
+- [ ] Reset the Expo example.
+- [ ] Add Home, Menu and My Bookings tabs.
+- [ ] Show restaurant name, photo, 11:00-23:00 hours, Book a table and View menu.
 
-## Phase 2 — Menu
-- [ ] Mock data for menu items, following the `MenuItem` class
-- [ ] Menu screen grouped by category, with photo, name and price in UZS
-- [ ] Dish details screen
+## Phase 2 - Menu
+- [ ] Add typed mock menu items with photos, categories, UZS prices and prep times.
+- [ ] Show grouped menu and open dish details.
 
-## Phase 3 — Book a table
-- [ ] TODO: use your wireframes and the sequence diagram
+## Phase 3 - Book a table
+- [ ] Collect customer name and phone, date, time and party size.
+- [ ] Find a suitable free table and suggest another time when unavailable.
 
-## Phase 4 — Pre-order
-- [ ] TODO
+## Phase 4 - Pre-order and confirmation
+- [ ] Add and remove dishes, change quantities and calculate the total.
+- [ ] Enforce the two-hour pre-order cutoff and compute cooking start time.
+- [ ] Confirm the booking and show its reference and kitchen order details.
 
-## Phase 5 — My Bookings
-- [ ] TODO
+## Phase 5 - My Bookings
+- [ ] Save bookings on the device and restore them on launch.
+- [ ] List booking details and allow cancellation, releasing the table.
+- [ ] Show a local kitchen queue with dish quantities and cooking start times.
 
-Later (not planned yet): online payment, reviews, loyalty points.
+Later: online payment, reviews, loyalty points and a shared backend.
