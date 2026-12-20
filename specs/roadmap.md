@@ -21,8 +21,8 @@ Each phase is built and validated on its own branch before merging.
 - [x] Confirm the booking and show its reference and kitchen order details.
 
 ## Phase 5 - My Bookings
-- [ ] Save bookings on the device and restore them on launch.
-- [ ] List booking details and allow cancellation, releasing the table.
-- [ ] Show a local kitchen queue with dish quantities and cooking start times.
+- [x] Save bookings on the device and restore them on launch.
+- [x] List booking details and allow cancellation, releasing the table.
+- [x] Show a local kitchen queue with dish quantities and cooking start times.
 
 Later: online payment, reviews, loyalty points and a shared backend.
