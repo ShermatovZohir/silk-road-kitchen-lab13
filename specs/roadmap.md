@@ -3,9 +3,9 @@
 Each phase is built and validated on its own branch before merging.
 
 ## Phase 1 - Home screen
-- [ ] Reset the Expo example.
-- [ ] Add Home, Menu and My Bookings tabs.
-- [ ] Show restaurant name, photo, 11:00-23:00 hours, Book a table and View menu.
+- [x] Reset the Expo example.
+- [x] Add Home, Menu and My Bookings tabs.
+- [x] Show restaurant name, photo, 11:00-23:00 hours, Book a table and View menu.
 
 ## Phase 2 - Menu
 - [ ] Add typed mock menu items with photos, categories, UZS prices and prep times.
