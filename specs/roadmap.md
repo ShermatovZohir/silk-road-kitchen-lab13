@@ -8,8 +8,8 @@ Each phase is built and validated on its own branch before merging.
 - [x] Show restaurant name, photo, 11:00-23:00 hours, Book a table and View menu.
 
 ## Phase 2 - Menu
-- [ ] Add typed mock menu items with photos, categories, UZS prices and prep times.
-- [ ] Show grouped menu and open dish details.
+- [x] Add typed mock menu items with photos, categories, UZS prices and prep times.
+- [x] Show grouped menu and open dish details.
 
 ## Phase 3 - Book a table
 - [ ] Collect customer name and phone, date, time and party size.
