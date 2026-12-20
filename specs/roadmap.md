@@ -16,9 +16,9 @@ Each phase is built and validated on its own branch before merging.
 - [x] Find a suitable free table and suggest another time when unavailable.
 
 ## Phase 4 - Pre-order and confirmation
-- [ ] Add and remove dishes, change quantities and calculate the total.
-- [ ] Enforce the two-hour pre-order cutoff and compute cooking start time.
-- [ ] Confirm the booking and show its reference and kitchen order details.
+- [x] Add and remove dishes, change quantities and calculate the total.
+- [x] Enforce the two-hour pre-order cutoff and compute cooking start time.
+- [x] Confirm the booking and show its reference and kitchen order details.
 
 ## Phase 5 - My Bookings
 - [ ] Save bookings on the device and restore them on launch.

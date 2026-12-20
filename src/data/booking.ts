@@ -49,3 +49,24 @@ export function nextAvailable(slot: Slot, bookings: Booking[], now = Date.now())
 export function validContact(customer: Customer) {
   return customer.name.trim().length >= 2 && customer.phone.replace(/\D/g, '').length >= 9;
 }
+export function orderTotal(items: OrderItem[]) {
+  return items.reduce((sum, line) => sum + line.item.price * line.quantity, 0);
+}
+export function canPreOrder(slot: Slot, now = Date.now()) {
+  return slotMillis(slot) - now >= 2 * 60 * 60000;
+}
+export function cookingStart(slot: Slot, items: OrderItem[]) {
+  const minutes = Math.max(0, ...items.map(line => line.item.prepMinutes));
+  return new Date(slotMillis(slot) - minutes * 60000).toISOString();
+}
+export function createBooking(draft: BookingDraft, items: OrderItem[], bookings: Booking[], id: string, now = Date.now()):
+  { booking: Booking; error?: never } | { error: string; booking?: never } {
+  if (!validContact(draft.customer) || slotMillis(draft) <= now) return { error: 'Please choose a valid future booking.' };
+  if (items.some(line => !Number.isInteger(line.quantity) || line.quantity < 1)) return { error: 'Check dish quantities.' };
+  if (items.length && !canPreOrder(draft, now)) return { error: 'Pre-orders must be placed at least two hours before arrival.' };
+  const table = freeTable(draft, bookings);
+  if (!table) return { error: 'This time is no longer available. Please choose another time.' };
+  const booking: Booking = { ...draft, tableNumber: table.number, id, status: 'confirmed' };
+  if (items.length) booking.preOrder = { items, startCookingAt: cookingStart(draft, items) };
+  return { booking };
+}
