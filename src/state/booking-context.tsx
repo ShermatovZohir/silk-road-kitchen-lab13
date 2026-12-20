@@ -1,11 +1,11 @@
-import { createContext, useContext, useState, type ReactNode } from 'react';
+import { createContext, useContext, useState, type ReactNode, type Dispatch, type SetStateAction } from 'react';
 import type { Booking, BookingDraft } from '../data/booking';
 
 type BookingState = {
   draft: BookingDraft | null;
   setDraft: (draft: BookingDraft | null) => void;
   bookings: Booking[];
-  setBookings: (bookings: Booking[]) => void;
+  setBookings: Dispatch<SetStateAction<Booking[]>>;
 };
 const Context = createContext<BookingState | null>(null);
 export function BookingProvider({ children }: { children: ReactNode }) {
